@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz sur la Première Guerre mondiale</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 40px;
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #questionBox {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Quiz sur la Première Guerre mondiale</h1>
+    <div id="startBox">
+        <p>Bonjour ! Comment t'appelles-tu ?</p>
+        <input type="text" id="username" placeholder="Ton prénom">
+        <button onclick="startQuiz()">Commencer le quiz</button>
+    </div>
+
+    <div id="quizBox" style="display:none;">
+        <h2 id="greeting"></h2>
+        <div id="questionBox">
+            <p id="question"></p>
+            <div id="answers"></div>
+        </div>
+        <p id="feedback"></p>
+    </div>
+
+    <div id="resultBox" style="display:none;">
+        <h2>Bravo <span id="finalName"></span> !</h2>
+        <p>Tu as terminé le quiz.</p>
+        <p>Score : <span id="score"></span> / <span id="total"></span></p>
+    </div>
+</div>
+
+<script>
+const questions = [
+    {
+        question: "Dans quel pays a eu lieu l'attentat de Sarajevo ?",
+        options: ["Serbie", "Bosnie", "Bulgarie", "Turquie", "Yugoslavie", "Roumanie"],
+        answer: "Bosnie"
+    },
+    {
+        question: "Comment a commencé la Grande Guerre ?",
+        options: ["29 juillet 1914", "29 juin 1914", "28 juillet 1914", "28 juin 1918"],
+        answer: "28 juillet 1914"
+    },
+    {
+        question: "Quels pays font partie de la Triple Alliance ?",
+        options: [
+            "la France, le Royaume Uni et la Russie",
+            "l'empire allemand, l'Autriche-Hongrie et l'Italie"
+        ],
+        answer: "l'empire allemand, l'Autriche-Hongrie et l'Italie"
+    },
+    {
+        question: "Qui a été assassiné à l'attentat de Sarajevo ?",
+        options: ["François-Ferdinand", "Françis-Ferdinand", "Charles de Gaule", "Pétin"],
+        answer: "François-Ferdinand"
+    },
+    {
+        question: "C'est quoi le front ?",
+        options: [
+            "c'est le lieu ou s'affrontent les armés ennemies",
+            "c'est une partie importante de la tête",
+            "c'est un accord entre les pays en guerre pour arrêter le combat",
+            "un truc important en histoire mais on s'en fout"
+        ],
+        answer: "c'est le lieu ou s'affrontent les armés ennemies"
+    },
+    {
+        question: "C'est quoi un armistice ?",
+        options: [
+            "c'est le lieu ou s'affrontent les armés ennemies",
+            "c'est une partie importante de la tête",
+            "c'est un accord entre les pays en guerre pour arrêter le combat",
+            "un truc important en histoire mais on s'en fout"
+        ],
+        answer: "c'est un accord entre les pays en guerre pour arrêter le combat"
+    },
+    {
+        question: "Combien de kilomètres mesure le front ?",
+        options: ["760", "770", "750", "740"],
+        answer: "750"
+    },
+    {
+        question: "Quand s'est passée la guerre de mouvement ?",
+        options: [
+            "début 1914, fin 1918",
+            "fin 1914, début 1918",
+            "début 1914, début 1918",
+            "fin 1914, fin 1918"
+        ],
+        answer: "début 1914, début 1918"
+    },
+    {
+        question: "Où s'est passée la Première Guerre mondiale ?",
+        options: [
+            "dans l'est de la France",
+            "dans le nord de la France",
+            "dans l'ouest de la France",
+            "dans le sud de la France"
+        ],
+        answer: "dans le nord de la France"
+    },
+    {
+        question: "Que s'est-il passé en avril 1917 ?",
+        options: [
+            "Entrée en guerre de la Suisse",
+            "Entrée en guerre de la Pologne",
+            "Entrée en guerre des Etats-Unis",
+            "Entrée en guerre de l'URSS"
+        ],
+        answer: "Entrée en guerre des Etats-Unis"
+    },
+    {
+        question: "Quel pays se retire de la guerre en mars 1918 ?",
+        options: ["La Suisse", "L'URSS", "La Russie", "La Moldavie"],
+        answer: "La Russie"
+    },
+    {
+        question: "Que se passe-t-il le 11 novembre 1918 ?",
+        options: ["l'armistice", "la seconde guerre mondiale", "le traité de Versailles", "la fête nationale"],
+        answer: "l'armistice"
+    },
+    {
+        question: "Que se passe-t-il le 28 juillet 1918 ?",
+        options: ["l'armistice", "la seconde guerre mondiale", "le traité de Versailles", "la fête nationale"],
+        answer: "le traité de Versailles"
+    },
+    {
+        question: "En quelle année a eu lieu le génocide arménien ?",
+        options: ["1915", "1917", "1916", "1918"],
+        answer: "1915"
+    },
+    {
+        question: "Que signifie la déportation ?",
+        options: [
+            "la dispersion d'un peuple en dehors de son pays d'origine",
+            "l'extermination planifiée et organisée d'un peuple",
+            "le déplacement forcé d'une population",
+            "violences extrêmes exercées à grande échelle"
+        ],
+        answer: "le déplacement forcé d'une population"
+    },
+    {
+        question: "Que signifie la diaspora ?",
+        options: [
+            "la disparition d'un peuple",
+            "l'extermination planifiée et organisée",
+            "le déplacement forcé d'une population",
+            "la dispersion d'un peuple en dehors de son pays d'origine"
+        ],
+        answer: "la dispersion d'un peuple en dehors de son pays d'origine"
+    },
+    {
+        question: "Que signifie le génocide ?",
+        options: [
+            "la disparition d'un peuple",
+            "l'extermination planifiée et organisée d'un peuple en raison de ses origines et de sa religion",
+            "le déplacement forcé d'une population",
+            "violences extrêmes exercées à grande échelle"
+        ],
+        answer: "l'extermination planifiée et organisée d'un peuple en raison de ses origines et de sa religion"
+    },
+    {
+        question: "De quoi sont accusés les Arméniens ?",
+        options: [
+            "des ennemis de l'intérieur",
+            "d’être coupables du crime à Sarajevo",
+            "de rien",
+            "de ne pas avoir fini leur assiette"
+        ],
+        answer: "des ennemis de l'intérieur"
+    },
+    {
+        question: "Quels sont les deux plans des autorités ottomanes ?",
+        options: ["déportation et extermination", "diaspora et génocide"],
+        answer: "déportation et extermination"
+    },
+    {
+        question: "Où sont déportés les Arméniens ?",
+        options: ["au camps de concentration", "chez eux", "au Club Med", "au front"],
+        answer: "au camps de concentration"
+    },
+    {
+        question: "Comment sont déportés les Arméniens ?",
+        options: ["à pied", "en train", "en voiture", "en vélo"],
+        answer: ["à pied", "en train"]
+    },
+    {
+        question: "Quel est le bilan humain ?",
+        options: [
+            "2 quart sont exterminés",
+            "2 tiers sont exterminés",
+            "2 cinquième sont exterminés",
+            "tous ont été exterminés"
+        ],
+        answer: "2 tiers sont exterminés"
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let username = "";
+
+function startQuiz() {
+    username = document.getElementById("username").value;
+    if (username.trim() === "") {
+        alert("Merci d'entrer ton prénom !");
+        return;
+    }
+    document.getElementById("startBox").style.display = "none";
+    document.getElementById("quizBox").style.display = "block";
+    document.getElementById("greeting").textContent = "Bonjour " + username + " !";
+    showQuestion();
+}
+
+function showQuestion() {
+    if (currentQuestion >= questions.length) {
+        endQuiz();
+        return;
+    }
+    const q = questions[currentQuestion];
+    document.getElementById("question").textContent = q.question;
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+    q.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.textContent = option;
+        btn.onclick = () => checkAnswer(option);
+        answersDiv.appendChild(btn);
+    });
+    document.getElementById("feedback").textContent = "";
+}
+
+function checkAnswer(selected) {
+    const correct = questions[currentQuestion].answer;
+    let isCorrect = Array.isArray(correct) ? correct.includes(selected) : selected === correct;
+
+    if (isCorrect) {
+        document.getElementById("feedback").textContent = "Bonne réponse !";
+        score++;
+    } else {
+        document.getElementById("feedback").textContent = "Mauvaise réponse :(";
+    }
+
+    currentQuestion++;
+    setTimeout(showQuestion, 1000);
+}
+
+function endQuiz() {
+    document.getElementById("quizBox").style.display = "none";
+    document.getElementById("resultBox").style.display = "block";
+    document.getElementById("finalName").textContent = username;
+    document.getElementById("score").textContent = score;
+    document.getElementById("total").textContent = questions.length;
+}
+</script>
+
+</body>
+</html>
